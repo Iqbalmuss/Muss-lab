@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iqbal Musyafa — Business Strategist &amp; Digital Prototyper</title>
+  <meta
+    name="description"
+    content="Portfolio of Iqbal Musyafa — Management undergraduate at Universitas Negeri Malang, business competition winner, event leader, and AI-driven web prototyper."
+  />
+
+  <!-- Fonts: Space Grotesk (judul futuristik), Plus Jakarta Sans (teks isi), JetBrains Mono (label/tag) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Favicon SVG minimalis bertema biru-tosca -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='26'%3EIM%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Terapkan tema tersimpan sebelum render agar tidak berkedip
+    (function () {
+      try {
+        var saved = localStorage.getItem('muss-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- =========================================================
+       1. BACKGROUND & CURSOR HIGHLIGHT LAYER
+       Cahaya di belakang kursor + gelembung gradasi halus agar efek
+       frosted glass / liquid glass terlihat punya kedalaman.
+       ========================================================= -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <!-- Elemen ini yang mengikuti posisi kursor di belakang kaca -->
+    <div id="cursor-highlight" class="cursor-highlight"></div>
+  </div>
+
+  <!-- =========================================================
+       2. NAVBAR (Menu Navigasi Mengambang Liquid Glass)
+       Tip belajar: Ubah teks di dalam tag <a> jika ingin mengganti label menu.
+       ========================================================= -->
+  <header class="navbar-wrap">
+    <nav class="navbar liquid-glass" aria-label="Main navigation">
+      <a href="#home" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Muss<span class="brand-accent">.lab</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#showcase" class="nav-link">Showcase</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn liquid-glass-subtle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Switch Light / Dark Mode"
+        >
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-sm btn-primary tilt-3d nav-cta" data-tilt-strength="12">
+          <span class="btn-content">Let's Talk</span>
+          <span class="btn-glare" aria-hidden="true"></span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn liquid-glass-subtle mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg class="menu-icon-bars" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu Dropdown khusus layar HP/Tablet -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer liquid-glass" aria-hidden="true">
+      <a href="#home" class="mobile-nav-link nav-link active">Home</a>
+      <a href="#showcase" class="mobile-nav-link nav-link">Showcase</a>
+      <a href="#contact" class="mobile-nav-link nav-link">Contact</a>
+      <a href="#contact" class="btn btn-sm btn-primary mobile-nav-cta">
+        <span class="btn-content">Let's Talk</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- =========================================================
+         3. HERO SECTION (Perkenalan Utama)
+         ========================================================= -->
+    <section id="home" class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-text reveal">
+          <div class="status-pill liquid-glass-subtle">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Management Undergrad · Universitas Negeri Malang</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="text-gradient">Iqbal Musyafa</span>
+          </h1>
+
+          <p class="hero-role">
+            Business Strategist &amp; AI-Driven Digital Prototyper
+          </p>
+
+          <p class="hero-description">
+            Blending sharp business thinking from BCC &amp; BPC competitions with
+            modern AI-assisted web prototyping—turning strategic concepts into
+            clean, interactive digital experiences.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#showcase" class="btn btn-primary tilt-3d" data-tilt-strength="14">
+              <span class="btn-content">
+                Explore Highlights
+                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="btn-glare" aria-hidden="true"></span>
+            </a>
+
+            <a href="#contact" class="btn btn-glass tilt-3d" data-tilt-strength="14">
+              <span class="btn-content">Contact Me</span>
+              <span class="btn-glare" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kartu Nama Digital Futuristik di sebelah kanan Hero -->
+        <aside class="hero-card business-card liquid-glass tilt-3d reveal" data-tilt-strength="8" aria-label="Digital business card">
+          <div class="card-specular" aria-hidden="true"></div>
+
+          <div class="bcard-top">
+            <div class="bcard-identity-badge">
+              <span class="bcard-monogram" aria-hidden="true">IM</span>
+              <div>
+                <span class="mono-tag">BUSINESS CARD</span>
+                <span class="bcard-subtag">Malang, Indonesia</span>
+              </div>
+            </div>
+            <span class="availability-tag">Available</span>
+          </div>
+
+          <div class="bcard-person">
+            <h2 class="bcard-name">Iqbal Musyafa</h2>
+            <p class="bcard-role">Business Strategist &amp; Digital Prototyper</p>
+            <p class="bcard-org">S1 Management · Universitas Negeri Malang</p>
+          </div>
+
+          <div class="bcard-contacts">
+            <a href="mailto:ahmadiqbalmusyafa@gmail.com" class="bcard-row">
+              <span class="bcard-label">Email</span>
+              <span class="bcard-value">ahmadiqbalmusyafa@gmail.com</span>
+            </a>
+            <a href="https://wa.me/6281957360262" target="_blank" rel="noopener noreferrer" class="bcard-row">
+              <span class="bcard-label">WhatsApp</span>
+              <span class="bcard-value">+62 819-5736-0262</span>
+            </a>
+            <a href="https://www.linkedin.com/in/iqbal-musyafa-873969376" target="_blank" rel="noopener noreferrer" class="bcard-row">
+              <span class="bcard-label">LinkedIn</span>
+              <span class="bcard-value">in/iqbal-musyafa</span>
+            </a>
+            <a href="https://instagram.com/1qbalmuss" target="_blank" rel="noopener noreferrer" class="bcard-row">
+              <span class="bcard-label">Instagram</span>
+              <span class="bcard-value">@1qbalmuss</span>
+            </a>
+          </div>
+
+          <div class="bcard-footer">
+            <span class="mono-tag">MUSS.LAB // ID-2026</span>
+            <svg class="bcard-nfc" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8.5 16.5a6.5 6.5 0 0 1 0-9m3.5 11.5a10 10 0 0 1 0-14m3.5 16.5a13.5 13.5 0 0 1 0-19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="btn-glare" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SHOWCASE SECTION (Prestasi Lomba, Pengalaman & Prototipe)
+         Catatan: Kartu-kartu di dalam #projects-grid diisi otomatis
+         oleh script.js supaya kamu gampang menambah/mengedit data di 1 tempat.
+         ========================================================= -->
+    <section id="showcase" class="section-block">
+      <div class="section-header reveal">
+        <div>
+          <span class="mono-tag">SELECTED WORKS &amp; ACHIEVEMENTS</span>
+          <h2 class="section-title">Competitions, Leadership &amp; Prototypes</h2>
+        </div>
+
+        <!-- Tombol Filter Kategori -->
+        <div class="filter-bar liquid-glass-subtle" role="tablist" aria-label="Filter showcase items">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="competition" role="tab" aria-selected="false">Competitions</button>
+          <button class="filter-btn" data-filter="leadership" role="tab" aria-selected="false">Leadership</button>
+          <button class="filter-btn" data-filter="prototype" role="tab" aria-selected="false">Web Prototype</button>
+        </div>
+      </div>
+
+      <!-- Grid tempat kartu-kartu muncul -->
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         5. CONTACT SECTION (Kontak & Sosial Media)
+         ========================================================= -->
+    <section id="contact" class="section-block contact-section">
+      <div class="contact-card liquid-glass reveal">
+        <div class="card-specular" aria-hidden="true"></div>
+
+        <span class="mono-tag">GET IN TOUCH</span>
+        <h2 class="contact-title">Let's Collaborate or Build Together</h2>
+        <p class="contact-subtitle">
+          Looking for a teammate for a business competition, an event collaborator,
+          or a clean digital prototype for your project? Reach out directly below.
+        </p>
+
+        <!-- Kotak salin email cepat -->
+        <div class="email-copy-box liquid-glass-subtle">
+          <span class="email-address" id="email-text">ahmadiqbalmusyafa@gmail.com</span>
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="btn btn-sm btn-primary tilt-3d"
+            data-tilt-strength="12"
+          >
+            <span class="btn-content" id="copy-btn-label">Copy Email</span>
+            <span class="btn-glare" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Tombol-tombol Link Sosial Media dengan efek 3D Tilt -->
+        <div class="social-grid">
+          <a
+            href="mailto:ahmadiqbalmusyafa@gmail.com"
+            class="social-pill liquid-glass-subtle tilt-3d"
+            data-tilt-strength="12"
+          >
+            <span class="btn-content">
+              <span class="social-label">Email</span>
+              <span class="social-handle">ahmadiqbalmusyafa@gmail.com</span>
+            </span>
+            <span class="btn-glare" aria-hidden="true"></span>
+          </a>
+
+          <a
+            href="https://wa.me/6281957360262"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-pill liquid-glass-subtle tilt-3d"
+            data-tilt-strength="12"
+          >
+            <span class="btn-content">
+              <span class="social-label">WhatsApp</span>
+              <span class="social-handle">+62 819-5736-0262</span>
+            </span>
+            <span class="btn-glare" aria-hidden="true"></span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/iqbal-musyafa-873969376"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-pill liquid-glass-subtle tilt-3d"
+            data-tilt-strength="12"
+          >
+            <span class="btn-content">
+              <span class="social-label">LinkedIn</span>
+              <span class="social-handle">Iqbal Musyafa</span>
+            </span>
+            <span class="btn-glare" aria-hidden="true"></span>
+          </a>
+
+          <a
+            href="https://instagram.com/1qbalmuss"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-pill liquid-glass-subtle tilt-3d"
+            data-tilt-strength="12"
+          >
+            <span class="btn-content">
+              <span class="social-label">Instagram</span>
+              <span class="social-handle">@1qbalmuss</span>
+            </span>
+            <span class="btn-glare" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Iqbal Musyafa · Muss.lab · Crafted with Liquid Glass</p>
+  </footer>
+
+  <!-- =========================================================
+       6. PROJECT DETAIL MODAL (Pop-up saat kartu Showcase diklik)
+       ========================================================= -->
+  <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog liquid-glass">
+      <div class="card-specular" aria-hidden="true"></div>
+      <div class="modal-top">
+        <span id="modal-badge" class="project-badge">Badge</span>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <span id="modal-meta" class="mono-tag">2026</span>
+      <h3 id="modal-title" class="modal-title">Title</h3>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div id="modal-tags" class="tag-list"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

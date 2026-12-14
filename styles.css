@@ -1,0 +1,1286 @@
+/* ==========================================================================
+   MUSS.LAB — LIGHT & DARK LIQUID GLASS STYLESHEET
+   --------------------------------------------------------------------------
+   TIP BELAJAR:
+   Semua warna utama, kekuatan blur kaca, dan ukuran sudut ada di bagian :root.
+   Ubah nilai di dalam :root untuk melihat perubahan ke seluruh website!
+   ========================================================================== */
+
+:root {
+  /* Warna Latar & Teks (Light Mode Default) */
+  --bg-base: #eef5fa;
+  --text-primary: #0b1726;
+  --text-secondary: #43576d;
+  --text-muted: #6c8198;
+
+  /* Warna Aksen Biru - Tosca */
+  --accent-blue: #0ea5e9;
+  --accent-teal: #14b8a6;
+  --accent-link: #0284c7;
+  --accent-badge-blue: #0369a1;
+  --accent-badge-teal: #0f766e;
+  --accent-gradient: linear-gradient(135deg, #0284c7 0%, #0ea5e9 45%, #14b8a6 100%);
+
+  /* Pengaturan Efek Liquid / Frosted Glass */
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.44);
+  --glass-grad-start: rgba(255, 255, 255, 0.72);
+  --glass-grad-end: rgba(232, 247, 252, 0.5);
+  --glass-subtle-start: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.86);
+  --glass-subtle-border: rgba(255, 255, 255, 0.8);
+  --glass-blur: 22px;
+  --glass-shadow:
+    0 18px 45px -18px rgba(14, 65, 96, 0.16),
+    0 4px 16px -4px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(14, 165, 233, 0.08);
+  --glass-subtle-shadow:
+    0 10px 28px -14px rgba(14, 65, 96, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --specular-top: rgba(255, 255, 255, 0.55);
+
+  /* Elemen Permukaan Kecil */
+  --nav-active-bg: rgba(255, 255, 255, 0.72);
+  --chip-bg: rgba(255, 255, 255, 0.52);
+  --chip-hover-bg: rgba(255, 255, 255, 0.84);
+  --chip-border: rgba(255, 255, 255, 0.82);
+  --tag-bg: rgba(255, 255, 255, 0.64);
+  --divider-line: rgba(14, 116, 144, 0.12);
+  --grid-line: rgba(14, 116, 144, 0.045);
+  --btn-glass-bg: rgba(255, 255, 255, 0.62);
+  --btn-glass-border: rgba(255, 255, 255, 0.9);
+  --btn-glare-color: rgba(255, 255, 255, 0.55);
+  --modal-overlay: rgba(11, 23, 38, 0.24);
+  --cursor-glow-core: rgba(20, 184, 166, 0.34);
+  --cursor-glow-mid: rgba(14, 165, 233, 0.24);
+
+  /* Ukuran Cahaya Pengikut Kursor */
+  --cursor-glow-size: 460px;
+
+  /* Sudut Melengkung (Border Radius) */
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  /* Jenis Font */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ==========================================================================
+   DARK LIQUID GLASS THEME
+   ========================================================================== */
+[data-theme="dark"] {
+  --bg-base: #060d18;
+  --text-primary: #eef6ff;
+  --text-secondary: #a8bfd6;
+  --text-muted: #728da8;
+
+  --accent-link: #38bdf8;
+  --accent-badge-blue: #7dd3fc;
+  --accent-badge-teal: #5eead4;
+
+  --glass-bg: rgba(14, 27, 46, 0.58);
+  --glass-bg-subtle: rgba(16, 30, 52, 0.52);
+  --glass-grad-start: rgba(24, 44, 72, 0.68);
+  --glass-grad-end: rgba(8, 18, 34, 0.54);
+  --glass-subtle-start: rgba(22, 40, 66, 0.62);
+  --glass-border: rgba(148, 224, 245, 0.18);
+  --glass-subtle-border: rgba(148, 224, 245, 0.15);
+  --glass-shadow:
+    0 22px 52px -18px rgba(0, 0, 0, 0.72),
+    0 4px 18px -4px rgba(14, 165, 233, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(20, 184, 166, 0.12);
+  --glass-subtle-shadow:
+    0 12px 30px -14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --specular-top: rgba(255, 255, 255, 0.11);
+
+  --nav-active-bg: rgba(56, 189, 248, 0.16);
+  --chip-bg: rgba(18, 34, 58, 0.55);
+  --chip-hover-bg: rgba(24, 48, 80, 0.78);
+  --chip-border: rgba(148, 224, 245, 0.16);
+  --tag-bg: rgba(15, 32, 54, 0.72);
+  --divider-line: rgba(148, 224, 245, 0.14);
+  --grid-line: rgba(56, 189, 248, 0.055);
+  --btn-glass-bg: rgba(18, 34, 58, 0.66);
+  --btn-glass-border: rgba(148, 224, 245, 0.22);
+  --btn-glare-color: rgba(125, 211, 252, 0.22);
+  --modal-overlay: rgba(2, 6, 14, 0.62);
+  --cursor-glow-core: rgba(20, 184, 166, 0.4);
+  --cursor-glow-mid: rgba(14, 165, 233, 0.3);
+}
+
+/* Reset dasar agar ukuran elemen konsisten */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* ==========================================================================
+   1. AMBIENT SCENE & CURSOR HIGHLIGHT (DI BELAKANG KACA)
+   ========================================================================== */
+
+.ambient-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.14), transparent 44%),
+    radial-gradient(circle at 86% 22%, rgba(20, 184, 166, 0.14), transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(56, 189, 248, 0.12), transparent 50%),
+    var(--bg-base);
+}
+
+/* Grid tipis futuristik di latar belakang */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 88%);
+}
+
+/* Gelembung gradasi lembut agar kaca terlihat hidup */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 380px;
+  height: 380px;
+  top: -80px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(14, 165, 233, 0.05));
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 420px;
+  height: 420px;
+  top: 28%;
+  right: -120px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.4), rgba(45, 212, 191, 0.05));
+  animation: floatOrb 22s ease-in-out infinite alternate-reverse;
+}
+
+.orb-3 {
+  width: 340px;
+  height: 340px;
+  bottom: -90px;
+  left: 35%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.34), rgba(20, 184, 166, 0.08));
+  animation: floatOrb 20s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(40px, -30px, 0) scale(1.1);
+  }
+}
+
+/* Highlight yang mengikuti kursor di belakang elemen kaca */
+.cursor-highlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-glow-size);
+  height: var(--cursor-glow-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--cursor-glow-core) 0%,
+    var(--cursor-glow-mid) 34%,
+    rgba(56, 189, 248, 0.08) 62%,
+    transparent 74%
+  );
+  filter: blur(24px);
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.cursor-highlight.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2. LIQUID GLASS UTILITY CLASSES
+   ========================================================================== */
+
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    var(--glass-grad-start) 0%,
+    var(--glass-bg) 52%,
+    var(--glass-grad-end) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.liquid-glass-subtle {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    var(--glass-subtle-start) 0%,
+    var(--glass-bg-subtle) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-subtle-border);
+  box-shadow: var(--glass-subtle-shadow);
+}
+
+/* Kilau tipis di bagian atas kartu agar menyerupai cairan kaca */
+.card-specular {
+  position: absolute;
+  inset: 1px 1px auto 1px;
+  height: 45%;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    var(--specular-top) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   3. NAVBAR
+   ========================================================================== */
+
+.navbar-wrap {
+  position: sticky;
+  top: 18px;
+  z-index: 30;
+  padding: 0 20px;
+}
+
+.navbar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 14px 10px 20px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 14px rgba(20, 184, 166, 0.75);
+}
+
+.brand-accent {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+  background: var(--nav-active-bg);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.06);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.theme-icon,
+.menu-icon-bars,
+.menu-icon-close {
+  width: 18px;
+  height: 18px;
+}
+
+/* Tampilkan ikon bulan saat Light Mode, ikon matahari saat Dark Mode */
+.icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.menu-icon-close {
+  display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .menu-icon-bars {
+  display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .menu-icon-close {
+  display: block;
+}
+
+/* Dropdown Menu Mobile */
+.mobile-nav-drawer {
+  display: none;
+  max-width: 1120px;
+  margin: 10px auto 0;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav-drawer.is-open {
+  display: flex;
+}
+
+.mobile-nav-link {
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+}
+
+.mobile-nav-cta {
+  margin-top: 6px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. 3D TILT BUTTONS & GLARE
+   ========================================================================== */
+
+.tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.tilt-3d.is-tilting {
+  transition: transform 0.08s linear, box-shadow 0.2s ease;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  user-select: none;
+}
+
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 0.86rem;
+}
+
+.btn-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateZ(16px);
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 12px 26px -10px rgba(14, 165, 233, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 16px 32px -10px rgba(20, 184, 166, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.btn-glass {
+  background: var(--btn-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-primary);
+  border: 1px solid var(--btn-glass-border);
+  box-shadow: var(--glass-subtle-shadow);
+}
+
+/* Kilau specular yang mengikuti posisi mouse di atas tombol / kartu 3D */
+.btn-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(
+    circle 140px at var(--mx, 50%) var(--my, 50%),
+    var(--btn-glare-color),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.tilt-3d:hover .btn-glare {
+  opacity: 1;
+}
+
+.icon-arrow {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .icon-arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   5. PAGE LAYOUT & HERO SECTION
+   ========================================================================== */
+
+.page-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+
+.hero-section {
+  min-height: calc(100vh - 135px);
+  display: flex;
+  align-items: center;
+  padding: 36px 0 48px;
+}
+
+.hero-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.65);
+  animation: pulseDot 2.2s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(20, 184, 166, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+  }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 5vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.hero-description {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Kartu Nama Digital di kanan Hero */
+.hero-card {
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  overflow: hidden;
+}
+
+.hero-card > *:not(.card-specular):not(.btn-glare) {
+  position: relative;
+  z-index: 2;
+}
+
+.bcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bcard-identity-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bcard-monogram {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: var(--accent-gradient);
+  box-shadow: 0 8px 18px -6px rgba(14, 165, 233, 0.55);
+}
+
+.bcard-subtag {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-link);
+}
+
+.availability-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--accent-badge-teal);
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+}
+
+.bcard-person {
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--divider-line);
+}
+
+.bcard-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bcard-role {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-link);
+  margin-top: 4px;
+}
+
+.bcard-org {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.bcard-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.bcard-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  font-size: 0.83rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bcard-row:hover {
+  background: var(--chip-hover-bg);
+  transform: translateX(3px);
+}
+
+.bcard-label {
+  color: var(--text-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.bcard-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bcard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider-line);
+}
+
+.bcard-nfc {
+  width: 20px;
+  height: 20px;
+  color: #0ea5e9;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   6. SHOWCASE SECTION
+   ========================================================================== */
+
+.section-block {
+  padding: 64px 0;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+}
+
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+}
+
+.filter-btn {
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(14, 165, 233, 0.55);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 22px;
+}
+
+.project-card {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.project-card > *:not(.card-specular):not(.btn-glare) {
+  position: relative;
+  z-index: 2;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-badge-blue);
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.24);
+}
+
+.project-badge.is-teal {
+  color: var(--accent-badge-teal);
+  background: rgba(20, 184, 166, 0.13);
+  border-color: rgba(20, 184, 166, 0.26);
+}
+
+.project-year {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tag-item {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tag-bg);
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  color: var(--text-secondary);
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider-line);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-link);
+}
+
+/* ==========================================================================
+   7. CONTACT SECTION & FOOTER
+   ========================================================================== */
+
+.contact-section {
+  padding-bottom: 40px;
+}
+
+.contact-card {
+  border-radius: var(--radius-xl);
+  padding: 44px 36px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.contact-card > *:not(.card-specular) {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 8px 0 12px;
+}
+
+.contact-subtitle {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.email-copy-box {
+  max-width: 520px;
+  margin: 0 auto 26px;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.email-address {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.social-pill {
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  overflow: hidden;
+}
+
+.social-pill .btn-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+}
+
+.social-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-link);
+}
+
+.social-handle {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 16px 24px 36px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   8. MODAL DETAIL PROYEK
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--modal-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 540px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.25s ease;
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-dialog > *:not(.card-specular) {
+  position: relative;
+  z-index: 2;
+}
+
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--text-primary);
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  transform: scale(1.08);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin: 6px 0 12px;
+}
+
+.modal-summary {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.modal-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.modal-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   9. ANIMASI MUNCUL SAAT SCROLL (SCROLL REVEAL)
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE (HP & TABLET)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding-top: 20px;
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-wrap {
+    top: 12px;
+    padding: 0 14px;
+  }
+
+  .navbar {
+    padding: 8px 10px 8px 16px;
+  }
+
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+  }
+
+  .page-container {
+    padding: 18px 16px 56px;
+  }
+
+  .section-block {
+    padding: 44px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: var(--radius-lg);
+    padding: 6px;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .contact-card {
+    padding: 28px 18px;
+  }
+
+  .email-copy-box {
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    padding: 14px;
+  }
+
+  .email-copy-box .btn {
+    width: 100%;
+  }
+
+  .email-address {
+    max-width: 100%;
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-dialog {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
+
+  .bcard-top {
+    flex-wrap: wrap;
+  }
+
+  .bcard-name {
+    font-size: 1.3rem;
+  }
+
+  .bcard-row {
+    padding: 9px 10px;
+  }
+
+  .ambient-orb {
+    opacity: 0.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cursor-highlight {
+    display: none;
+  }
+}
